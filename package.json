@@ -1,0 +1,7 @@
+{
+  "name": "cine-stream-fsw",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix \"Frontend(sprint 8)\" run dev"
+  }
+}

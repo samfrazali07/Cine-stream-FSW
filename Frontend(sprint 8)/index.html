@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05070d" />
+    <meta
+      name="description"
+      content="Cine-Stream is a Netflix-inspired movie explorer. Search films as you type, scroll endlessly through results, dive into the details and save your favorites. Movie data provided by OMDb."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e50914'/%3E%3Cpath d='M26 20v24l20-12z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts: Bebas Neue (display) + Inter (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Warm up the connections used for movie data and posters -->
+    <link rel="preconnect" href="https://www.omdbapi.com" crossorigin />
+    <link rel="preconnect" href="https://m.media-amazon.com" />
+
+    <title>Cine-Stream — Discover Movies</title>
+  </head>
+  <body>
+    <noscript>Cine-Stream needs JavaScript to run. Please enable it and reload the page.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
