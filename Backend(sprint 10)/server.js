@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 const userRoutes = require('./routes/userRoutes');
 const postRoutes = require('./routes/postRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
 
 // Load variables from .env before anything reads process.env.
 dotenv.config();
@@ -22,6 +23,7 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use('/users', userRoutes);
 app.use('/posts', postRoutes);
+app.use('/api/reviews', reviewRoutes);
 
 // Confirms the process is up.
 app.get('/', (req, res) => {
@@ -42,13 +44,7 @@ const HOST = '0.0.0.0';
 
 const startServer = async () => {
   try {
-    // Listen only after Atlas accepts the connection.
-    try {
-      await connectDB();
-    } catch (dbError) {
-      console.error(`Warning: MongoDB connection failed but starting server anyway: ${dbError.message}`);
-    }
-
+    await connectDB();
     app.listen(PORT, HOST, () => {
       console.log(`Server running on ${HOST}:${PORT}`);
     });
