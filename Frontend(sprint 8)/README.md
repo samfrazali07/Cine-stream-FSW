@@ -99,6 +99,50 @@ cine-stream-fsw/
 | `PUT` | `/posts/:id` | Update record |
 | `DELETE` | `/posts/:id` | Delete record |
 
+### Reviews API
+
+The backend exposes movie reviews at `/api/reviews`. Reviews are stored in MongoDB Atlas
+with the movie's OMDb `imdbID` and `Title`, the reviewer's name, a whole-number rating
+from 1 to 10, and a comment. Configure the frontend's `VITE_API_URL` as the backend
+origin (for example, `http://localhost:5000`); the review service appends `/api/reviews`.
+
+In Postman, set an environment variable named `baseUrl` to `http://localhost:5000`
+(or your deployed backend origin). Send these requests:
+
+**Get all reviews**
+
+```http
+GET {{baseUrl}}/api/reviews
+```
+
+**Create a review**
+
+```http
+POST {{baseUrl}}/api/reviews
+Content-Type: application/json
+```
+
+```json
+{
+  "imdbID": "tt0133093",
+  "movieTitle": "The Matrix",
+  "reviewerName": "Alex",
+  "rating": 9,
+  "comment": "A memorable science-fiction classic."
+}
+```
+
+Expect `201 Created` with the saved review, including its MongoDB `_id` and timestamps.
+
+**Delete a review**
+
+```http
+DELETE {{baseUrl}}/api/reviews/<review-id>
+```
+
+Replace `<review-id>` with the `_id` returned by the create request. Expect `200 OK`;
+an invalid ID returns `400`, and a valid ID that does not exist returns `404`.
+
 ---
 
 ## 📝 Sprint 11 Documentation
